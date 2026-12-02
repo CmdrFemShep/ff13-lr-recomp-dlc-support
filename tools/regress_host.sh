@@ -78,7 +78,9 @@ host_cpp_tests() {
     local name exe
     name=$(basename "$t" .cpp)
     exe="$bin/$name.exe"
-    clang++ -std=c++20 -O1 -Wall -Werror -fuse-ld=lld -Isrc "${sdk_inc[@]}" "$t" -o "$exe" || { echo "build failed: $t"; bad=1; continue; }
+    local extra=()
+    [ "$name" = test_lr_ct ] && extra=(src/lr_ct.cpp)
+    clang++ -std=c++20 -O1 -Wall -Werror -fuse-ld=lld -Isrc "${sdk_inc[@]}" "$t" "${extra[@]}" -o "$exe" || { echo "build failed: $t"; bad=1; continue; }
     "$exe" || bad=1
   done
   [ "$bad" = 0 ]
