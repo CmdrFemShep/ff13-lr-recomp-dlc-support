@@ -14,6 +14,7 @@
 
 #include "android/android_glue.h"
 #include "lr_cheats.h"
+#include "lr_ct.h"
 
 #include <atomic>
 #include <algorithm>
@@ -520,6 +521,33 @@ Java_com_lrrecomp_android_RuntimeActivity_nativeSetOption(JNIEnv* env, jclass,
     __android_log_print(ANDROID_LOG_WARN, "lr", "nativeSetOption: unknown option '%s'",
                         name.c_str());
   }
+}
+
+// The CT bridge only queues writes / reads snapshots. Guest memory stays on the game thread.
+extern "C" __attribute__((visibility("default"))) JNIEXPORT jint JNICALL
+Java_com_lrrecomp_android_CtNative_nativeCapabilities(JNIEnv*, jclass) {
+  return lrct::GetEngine().Capabilities();
+}
+extern "C" __attribute__((visibility("default"))) JNIEXPORT jstring JNICALL
+Java_com_lrrecomp_android_CtNative_nativeStatus(JNIEnv* env, jclass) {
+  return env->NewStringUTF(lrct::GetEngine().Status().c_str());
+}
+extern "C" __attribute__((visibility("default"))) JNIEXPORT void JNICALL
+Java_com_lrrecomp_android_CtNative_nativeSetFlags(JNIEnv*, jclass, jint flags) {
+  lrct::GetEngine().SetFlags(flags);
+}
+extern "C" __attribute__((visibility("default"))) JNIEXPORT jstring JNICALL
+Java_com_lrrecomp_android_CtNative_nativeSelection(JNIEnv* env, jclass) {
+  return env->NewStringUTF(lrct::GetEngine().SelectionText().c_str());
+}
+extern "C" __attribute__((visibility("default"))) JNIEXPORT jint JNICALL
+Java_com_lrrecomp_android_CtNative_nativeSetQuantity(JNIEnv*, jclass, jint quantity) {
+  return lrct::GetEngine().QueueQuantity(quantity);
+}
+extern "C" __attribute__((visibility("default"))) JNIEXPORT jstring JNICALL
+Java_com_lrrecomp_android_CtNative_nativeQuantityResult(JNIEnv* env, jclass, jint token) {
+  const auto result = lrct::GetEngine().QuantityResult(token);
+  return result ? env->NewStringUTF(result->c_str()) : nullptr;
 }
 
 // Second-screen companion (CompanionPresentation.java, src/lr_companion.inc). Polled on a Java
