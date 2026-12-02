@@ -144,13 +144,22 @@ elif [ -f android/app/src/main/assets/owned_dlc/manifest.json ]; then
 fi
 
 # --- 6. Recompile the game's PowerPC code to C++ (~5 min). ---
+mkdir -p out/owned_shader_seed
 step "6/8 Recompiling default.xex to C++ (generated\\, ~5 min)"
-if [ -f generated/rexglue.cmake ] && ls generated/default/lr_recomp.*.cpp >/dev/null 2>&1; then skip "generated\\; delete it to recompile"
+if [ -f generated/rexglue.cmake ] && [ -s out/owned_shader_seed/default.image.bin ] && ls generated/default/lr_recomp.*.cpp >/dev/null 2>&1; then skip "generated and private shader image\\; delete either to recompile"
 else
-  rexglue codegen lr_manifest.toml --ignore-stamp > out/quickstart_codegen.log 2>&1 \
+  rexglue codegen lr_manifest.toml --ignore-stamp --dump-image out/owned_shader_seed/default.image.bin > out/quickstart_codegen.log 2>&1 \
     || die "codegen failed, see C:/lr/out/quickstart_codegen.log"
   python -I tools/patch_generated.py
 fi
+
+# A new user's cache is empty. Derive the first-boot shader set from their own disc,
+# never from an existing APK or another player's runtime cache.
+step "Preparing private first-boot shaders from your own game"
+[ -s tools/native/xxh3.dll ] || bash tools/native/build_xxh3.sh
+python -I tools/prepare_owned_shader_seed.py "Input - Data/extracted" out/owned_shader_seed/default.image.bin \
+  out/owned_shader_seed android/app/src/main/assets/shader_seed \
+  || die "Private shader extraction failed; no new APK was built"
 
 [ "${QS_STOP_BEFORE_BUILD:-}" = 1 ] && exit 0  # testing aid
 
@@ -173,5 +182,5 @@ if [ "$INSTALL" = 1 ]; then
   bash tools/build_android.sh install
   step "Copying the game files to the device (7 GB, takes a while; re-run to resume)"
   bash tools/push_game_data.sh "C:/lr/Input - Data/extracted"
-  printf '\nAll set. Start "Lightning Returns" from the app drawer. The first start compiles shaders for a minute.\n'
+  printf '\nAll set. Start "Lightning Returns" from the app drawer. The first start can spend several minutes compiling shaders for your GPU.\n'
 fi
