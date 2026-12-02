@@ -125,7 +125,9 @@ See [`android/README.md`](android/README.md), the manual build steps below and t
 
 ## Issues and contributions
 
-When reporting fork-specific CT or DLC issues, identify this fork and include the build/commit, supported game version and relevant logs. The inherited in-app reporting action may open upstream; those reports should clearly identify any fork-specific changes.
+**Please let us know whether this fork works for you.** Successful setup reports are welcome too: include your device, Android version, release tag or commit, and whether the CT controls and DLC garbs work.
+
+Share feedback or [open an issue in this fork](https://github.com/CmdrFemShep/ff13-lr-recomp-dlc-support/issues/new) if anything crashes, looks wrong or behaves unexpectedly. For problems, include the game/DLC versions, steps to reproduce, what you expected, what happened and relevant logs or screenshots. The inherited in-app reporting action may open upstream; please report fork-specific CT or DLC problems here.
 
 Keep the supported-build checks, game-thread item revalidation, ATB restoration and missing-only DLC alias behavior intact when changing the implementation. Before claiming a release is device-tested, complete the full build and record the actual device checks.
 
