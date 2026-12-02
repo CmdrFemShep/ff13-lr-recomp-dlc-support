@@ -10,7 +10,7 @@ These additions were developed with assistance from **ChatGPT Astra**. The origi
 >
 > This is a **source-builder download**: supply your own supported ISO and optional DLC to build your private APK. No game or DLC files are included. APK links in the inherited documentation lead to **upstream releases**, which do not include this fork's new CT/DLC features.
 
-The earlier device build was made by modifying an existing APK and installing the DLC separately. This beta uses a clean source build from the owner's ISO and original DLC packages instead, so the exact APK produced by this workflow still needs its own device test.
+The earlier device build was made by modifying an existing APK and installing the DLC separately. This beta uses a clean source build from the owner's ISO and original DLC packages instead, so the exact APK produced by this workflow still needs its own device test. I'm busy with school and work right now and had chat gpt astra make this fork for now. I will update with the device test for the full release in a few days or a week depends on life.
 
 <p align="center">
   <img width="562" height="792" alt="Lightning Returns running on my AYN Thor with the earlier modified APK" src="https://github.com/user-attachments/assets/e733aae9-698b-4aa5-8325-14ed5f093e25" />
