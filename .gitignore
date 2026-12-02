@@ -31,6 +31,8 @@ android/app/src/main/assets/navimap/
 android/app/src/main/assets/hud/
 android/app/src/main/assets/fonts/
 android/app/src/main/assets/shader_seed/
+# Optional owner-supplied DLC, metadata and import manifest; never distributed.
+android/app/src/main/assets/owned_dlc/
 
 # built locally by tools/native/build_xxh3.sh
 tools/native/*.dll

@@ -6,9 +6,11 @@ This is [CmdrFemShep's fork](https://github.com/CmdrFemShep/ff13-lr-recomp-dlc-s
 These additions were developed with assistance from **ChatGPT Astra**. The original port and the projects it builds on remain credited below.
 
 > [!IMPORTANT]
-> **This is a source contribution with build qualification still pending.** The new CT and DLC source passed the host/component checks listed below, but a complete APK built from this source has not been validated on a device. The earlier modified APK used on my Thor was tested separately. The screenshot and those earlier results do not establish that this newly ported source has passed a full APK/device test.
+> **Beta release:** An earlier modified build works on my AYN Thor. I have not yet tested an APK compiled from this beta's exact source on the device; that check is planned for the next few days. Host/component checks are listed below, and the clean native build is still being verified.
 >
-> APK links in the inherited documentation lead to **upstream releases**. They are not a download of this fork's newly ported CT/DLC implementation.
+> This is a **source-builder download**: supply your own supported ISO and optional DLC to build your private APK. No game or DLC files are included. APK links in the inherited documentation lead to **upstream releases**, which do not include this fork's new CT/DLC features.
+
+The earlier device build was made by modifying an existing APK and installing the DLC separately. This beta uses a clean source build from the owner's ISO and original DLC packages instead, so the exact APK produced by this workflow still needs its own device test.
 
 <p align="center">
   <img width="562" height="792" alt="Lightning Returns running on my AYN Thor with the earlier modified APK" src="https://github.com/user-attachments/assets/e733aae9-698b-4aa5-8325-14ed5f093e25" />
@@ -39,7 +41,7 @@ See [CT controls, implementation and validation limits](docs/companion-ct.md) fo
 
 Some inspected outfit packages use `_e` archive names where the supported USA executable requests `_u` names. The startup helper creates **only missing, byte-identical `_u` aliases** from matching `_e` files. Existing USA files and the original package data are preserved.
 
-This operates on **already extracted runtime content**. It does not add an Android raw-DLC importer or create ownership metadata. Japanese voice data is separate from the outfit fix.
+The [source-build workflow](docs/build-with-owned-dlc.md) accepts your own supported ISO and optional original DLC containers. It verifies and extracts the selected packages, bundles them only into your locally built APK, and installs that private bundle at runtime. The Android app does not have a raw Xbox DLC file picker. The importer preserves original package metadata; it does not create new licenses. Japanese voice data is separate from the outfit fix.
 
 - [Required base, exact nine packages and setup](docs/dlc-usa-garbs.md)
 - [Package versions, filenames, sizes and SHA256 metadata](docs/dlc-usa-garbs-manifest.json)
@@ -65,9 +67,10 @@ The source contribution was prepared against upstream main commit [`bc1590319ca0
 
 | Check | Result |
 |---|---|
-| Android host unit tests | **70 passed, 4 skipped, 0 failed**, including all 10 new CT tests. |
+| Android host unit tests | **81 passed, 5 skipped, 0 failed** across 86 tests, including the CT and new owned-DLC importer tests. |
 | Native host tests | Original cheat tests, the new synthetic-memory CT tests, DLC alias tests and Java/native cheat-bit agreement checks passed. |
 | DLC alias tests | All 36 aliases, idempotence, input rejection and destination preservation passed. One real-symlink fixture was skipped in the MSYS host environment. |
+| Owned-DLC staging and input preflight | 48 Node checks and 10 Python tests passed. All nine original containers staged and reverified; the Android installer passed a local 54-file install and idempotence check. No fixture game data is distributed. |
 | Android arm64 NDK component checks | CT engine and the exact JNI bridge linked without undefined symbols; the game-frame adapter and DLC helper/test compiled. |
 | Complete generated-game/ReXGlue/APK build | **Pending.** The isolated source checkout lacked the generated game and SDK build inputs. |
 | Device validation of that complete source build | **Pending.** No APK from the newly ported source was deployed for these checks. |
@@ -87,10 +90,11 @@ git -c core.symlinks=true clone --recurse-submodules \
   https://github.com/CmdrFemShep/ff13-lr-recomp-dlc-support.git /c/lr
 
 bash /c/lr/tools/quickstart.sh \
-  "/c/Users/you/Downloads/Lightning Returns (USA).iso" --install
+  "/c/Users/you/Downloads/Lightning Returns (USA).iso" \
+  --dlc "/c/Users/you/Games/Lightning Returns DLC"
 ```
 
-Leave out `--install` to build without installing. The first full build can take one to several hours. Generated game sources, your extracted game files and the external SDK/build outputs are intentionally excluded from the repository; the build workflow creates or obtains them locally.
+Omit `--dlc` for the base game with cheats only. Append `--install` to install and copy the game data to a USB-connected device; without it, the build does not contact a device. No existing APK is needed. See [the exact ISO and DLC build guide](docs/build-with-owned-dlc.md). Keep the locally built APK private because it contains your recompiled game and selected DLC. The first full build can take one to several hours. Generated game sources, your extracted game files and the external SDK/build outputs are intentionally excluded from the repository; the build workflow creates or obtains them locally.
 
 For an existing clone whose submodule is uninitialized:
 
@@ -233,7 +237,8 @@ Newer releases install over the old one and keep your saves and game files.
    git -c core.symlinks=true clone --recurse-submodules https://github.com/CmdrFemShep/ff13-lr-recomp-dlc-support.git /c/lr
    ```
    ```bash
-   bash /c/lr/tools/quickstart.sh "/c/Users/you/Downloads/Lightning Returns (USA).iso" --install
+   bash /c/lr/tools/quickstart.sh "/c/Users/you/Downloads/Lightning Returns (USA).iso" \
++  --dlc "/c/Users/you/Games/Lightning Returns DLC"
    ```
    This downloads the toolchain, builds the recompiler, extracts your ISO, recompiles the game, builds the APK, installs it and copies the 7 GB of game files to the device. Steps that are already done are skipped, so if anything fails or you stop it, run the same command again. Leave out `--install` to only build the APK (`C:\lr\android\app\build\outputs\apk\debug\app-debug.apk`).
 4. **Start the game** (*LR: FFXIII*) from the app drawer. The first start shows a *Preparing shaders* screen at the title (a few minutes, with the time left); the game continues by itself when it is done.
