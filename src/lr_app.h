@@ -41,6 +41,9 @@
 
 #include "lr_steam_saves.h"
 #include "lr_ps3_saves.h"
+#include "lr_dlc_aliases.h"
+#include <rex/system/user_module.h>
+#include <rex/system/xex_module.h>
 
 #if defined(_WIN32)
 #ifndef WIN32_LEAN_AND_MEAN
@@ -770,6 +773,26 @@ class LrApp : public rex::ReXApp {
   // 0x30000000, so commit the first 64KB granule above the zero page as
   // zero-filled RW memory before the title starts.
   void OnPreLaunchModule() override {
+    // ContentManager uses user_data_root directly. Prepare owned, extracted
+    // outfit filename aliases before the guest enumerates/mounts its archives.
+    auto module = runtime()->kernel_state()->GetExecutableModule();
+    rex::xex2_opt_execution_info* execution = nullptr;
+    if (module && module->GetOptHeader(rex::XEX_HEADER_EXECUTION_INFO, &execution) ==
+                      rex::X_STATUS(0) && execution) {
+      const auto aliases = lr_dlc_aliases::Prepare(
+          user_data_root(),
+          {execution->title_id, execution->media_id, execution->version_value,
+           module->xex_module()->is_patch()},
+          [](std::string_view message) { REXLOG_WARN("LR DLC aliases: {}", message); });
+      if (aliases.unsupported_build) {
+        REXLOG_WARN("LR DLC aliases: executable is not the supported USA retail build; skipped");
+      } else if (aliases.created || aliases.preserved || aliases.errors) {
+        REXLOG_INFO("LR DLC aliases: {} created, {} existing preserved, {} errors",
+                    aliases.created, aliases.preserved, aliases.errors);
+      }
+    } else {
+      REXLOG_WARN("LR DLC aliases: executable metadata unavailable; skipped");
+    }
 #if !defined(__ANDROID__)
     // Steam (PC) saves become 360 save slots before the game lists its saves (lr_steam_saves.h).
     lr_steam_saves::Import(user_data_root());

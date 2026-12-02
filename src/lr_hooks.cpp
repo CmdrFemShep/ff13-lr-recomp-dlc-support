@@ -22,6 +22,7 @@
 #include <set>
 
 #include "lr_cheats.h"
+#include "lr_ct.h"
 #include "lr_steam_saves.h"
 
 #include <string_view>
@@ -5606,6 +5607,8 @@ REX_HOOK_RAW(sub_829CB8F0) {
   }
   uint64_t t0 = lr_now_us();
   __imp__sub_829CB8F0(ctx, base);
+  // Match the validated extension's ordering: resolve menu/actor state after the game tick.
+  LrCtGameFrame(base);
   uint64_t t1 = lr_now_us();
   auto& a = lr_wait_acc;
   auto& t = lr_main_totals;
@@ -6087,6 +6090,30 @@ REX_HOOK_RAW(sub_829C4D28) {
 #include "lr_keyboard_menu.inc"
 #include "lr_companion.inc"
 
+// CT uses the existing battle-window lifetime hook, without host-code patching or a
+// separately loaded .so. process_vm_* rejects stale/unmapped guest ranges with EFAULT.
+void LrCtGameFrame(uint8_t* base) {
+#if defined(__ANDROID__)
+  const lrct::Memory memory{
+      base,
+      [](void* context, uint64_t address, void* out, size_t bytes) {
+        if (!context) return false;
+        struct iovec local {out, bytes};
+        struct iovec remote {static_cast<uint8_t*>(context) + address, bytes};
+        return process_vm_readv(getpid(), &local, 1, &remote, 1, 0) == static_cast<ssize_t>(bytes);
+      },
+      [](void* context, uint64_t address, const void* in, size_t bytes) {
+        if (!context) return false;
+        struct iovec local {const_cast<void*>(in), bytes};
+        struct iovec remote {static_cast<uint8_t*>(context) + address, bytes};
+        return process_vm_writev(getpid(), &local, 1, &remote, 1, 0) == static_cast<ssize_t>(bytes);
+      }};
+  lrct::GetEngine().Frame(memory, g_lr_btl_target.load(std::memory_order_acquire));
+#else
+  (void)base;  // The CT panel and its memory adapter are Android-only.
+#endif
+}
+
 // ---------------------------------------------------------------------------------------
 // Content packages the game opens (saves and DLC): one log line each, so a play log shows
 // whether every installed DLC was found and licensed. sub_82D32278 is the game's
@@ -6211,7 +6238,8 @@ REX_EXTERN(__imp__sub_822EA910);
 REX_HOOK_RAW(sub_822EA910) {
   uint32_t id = ctx.r4.u32, part = ctx.r5.u32;
   __imp__sub_822EA910(ctx, base);
-  REXLOG_INFO("LR DLC: pack {} {} archive mounted", id, part ? "scr" : "img");
+  // Returning from this wrapper does not establish that the archive opened.
+  REXLOG_INFO("LR DLC: pack {} {} archive mount attempt returned", id, part ? "scr" : "img");
 }
 
 // sub_82915120 runs on save data (r3): for every available pack without a date in the save
