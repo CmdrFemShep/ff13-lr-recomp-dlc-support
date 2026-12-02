@@ -102,23 +102,73 @@ controls. Keep those guards and ATB restoration semantics when changing this cod
 
 ## Validation status
 
-The new source port has passed the Android host suite: **70 passed, 4 skipped,
-0 failed**, including **10 CT tests**. Synthetic sparse-memory engine tests passed
-for default-off behavior, bounds, invalid selections, enemy-only writes, ATB
-restoration and quantity transactions. The engine and exact JNI bridge source
-linked for Android arm64 with no undefined symbols; the exact frame-adapter
-source compiled with the NDK. These are component checks.
+Checks on **2 December 2026** distinguish the intermediate source-built test APK
+from the final local release APK. No private APK or its game/DLC/shader payloads
+are distributed with this source release.
 
-A complete ReXGlue/game/APK build was not run because the isolated checkout lacks
-the generated game and SDK build inputs. No APK from this source port was deployed
-or qualified on a device.
+The Android host suite passed **81 tests, with 5 skipped and 0 failed** across 86
+tests, including the CT and owned-DLC importer tests. Synthetic sparse-memory
+engine tests covered default-off behavior, bounds, invalid selections, enemy-only
+writes, ATB restoration and quantity transactions. The exact engine/JNI bridge
+linked for Android arm64 without undefined symbols. The complete own-ISO
+ReXGlue/game/APK build and all 240 native targets also completed; these build and
+component checks are distinct from gameplay checks.
 
-A separate, earlier APK has historical player confirmation of Infinite Health
-and Fast Kill toggling correctly in battle, plus bounded state checks for Gil,
-EP, the ATB flag and selected-item changes. Those results establish the earlier
-implementation's behavior; they do not establish device behavior of this new
-source build. An advancing day-clock Freeze Timer check was explicitly deferred.
-The earlier outfit appearance check does not certify every DLC battle ability.
+The separate `.ctbeta` device installation had its beta.1 native core verified,
+reached the title and the Ark, and loaded a cloned copy of the owner's save.
+The following checks were completed on that source-built test APK:
+
+| Check | Observed result |
+|---|---|
+| CT UI and preferences | All six switches toggled on/off; the original and additional preference masks **7 / 56** were checked. |
+| Infinite ATB | The loaded player's ATB flag changed from `0` to `0x80000000` on enabling the switch. This does not replace the synthetic restoration/bounds checks above. |
+| Infinite Gil | Loaded party balance changed from **3,540** to **999,999,999**. |
+| Infinite Health / Fast Kill | UI checked; source-built combat behavior remains untested. |
+| Infinite EP | UI checked; spending EP with the switch enabled remains untested. |
+| Freeze Timer | UI checked; behavior while the day clock advances remains untested. |
+| Set Selected Item Quantity | Source-built item writes remain untested. |
+
+An own-ISO-seeded diagnostic APK
+(`c4417d595497fc7eaefbdd2345682d12384996e29a451806c56dbcf2e0378feb`)
+completed 276 seconds of precompilation plus a 3-second background pass during an
+**asynchronous** cold launch, with zero reported compilation errors; its UI still
+showed unreadable white/blue placeholders. A separate fresh-cache diagnostic
+selected **synchronous** compilation manually and rendered the full title after
+the waiting prompt was skipped with Start/Back. These diagnostics used their own
+test data with all caches set aside; the owner's working app data was not an input.
+
+The release source now selects that startup mode automatically in Java. A newly
+installed seed, missing pipeline-description file, or a file of 12 bytes or fewer
+selects synchronous compilation for that run. A later launch with populated
+pipeline descriptions explicitly selects normal asynchronous compilation. No
+SDK/native renderer change is involved. The private own-ISO scan found 7,590
+shaders (215 vertex, 7,375 pixel), with no unreadable archives. **Nine focused
+synthetic host tests passed**, including cold/warm startup selection.
+
+The final automatic-bootstrap APK, version `0.1.0-ct-dlc`, **passed the bounded
+fresh-cache launch check**. It is 96,042,615 bytes; SHA256:
+`9d4725bc0ca1e1890fc19fc71ac29b541d0f264f5eae6011839428eff7bccd13`.
+Both internal and external shader caches were verified empty before launch.
+The app installed 17,654,756 shader bytes into an empty cache and logged its
+automatic synchronous startup selection, without a manual compilation-mode
+override. The full title was readable; the lower-screen CT native controls were
+ready and all switches were off. Its nine native libraries matched the fresh
+source build used for the intermediate tests.
+
+The owner confirmed DLC garb models rendered on the intermediate source-built
+test APK; [Cosmocrator is shown in the source-build screenshot](images/source-build-dlc-thor.png).
+The final APK's check establishes its startup and native readiness; the earlier
+`.ctbeta` state/model checks retain their separate scope. It does not add combat
+HP/Fast Kill, EP-spending, selected-item-write or advancing day-clock tests. The
+isolated test app was removed afterward, preserving the owner's working APK and
+existing saves.
+
+A separate, earlier modified APK has historical player confirmation of Infinite
+Health/Fast Kill toggling correctly in combat, plus bounded checks for Gil, EP,
+ATB and selected-item changes. Those results belong to that implementation.
+Other regions/title updates, the advancing day clock and exhaustive DLC battle
+abilities/progression remain untested; archive parsing or an earlier model
+appearance check does not establish all of those behaviors.
 
 Useful contributor checks, from the repository root unless shown otherwise:
 

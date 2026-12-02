@@ -124,14 +124,25 @@ This adds at most 36 aliases, 43,956,264 bytes, for the inspected inputs. Their
 contents come from the user's own extracted packages at runtime. A source-only
 PR includes no game files, decrypted assets, keys, tickets or ownership values.
 
-The historical runtime results below qualify the additive alias workaround.
-They do not qualify a new build of this startup implementation.
+The checks below distinguish historical results from the intermediate
+source-built test APK and the final local release rebuild. Installation or
+archive parsing alone does not establish model appearance or battle behavior.
 
 ## Evidence and limits
 
-An actual parsed runtime archive table contained all **18** expected outfit
-archives, one `img` and one `scr` per package, with nonzero parsed filelist pointers,
-`enabled = 1` and observed priority 2. Recorded paths used either the numeric
+On **2 December 2026**, the intermediate source-built APK was tested in a separate
+`.ctbeta` installation with its beta.1 native core verified. It installed all
+**54 bundled files**, created **36 missing aliases**, and parsed all **18**
+expected outfit archives, one `img` and one `scr` per package, with
+`enabled = 1` and observed priority **2**. It reached the title and the Ark using a
+cloned copy of the owner's save. The owner then confirmed DLC garb models
+rendered on that source-built installation. **Cosmocrator** was observed rendered
+in Customize Schemata and is shown in the
+[source-build screenshot](images/source-build-dlc-thor.png). This confirms
+appearance in the checked menu, not every DLC battle ability or progression path.
+
+Historical archive-table inspection also found all 18 expected archives with
+nonzero parsed filelist pointers. Recorded paths used either the numeric
 package mount or the canonical route, for example:
 
 ```text
@@ -146,10 +157,38 @@ was not a success check. The new `archive mount attempt returned` diagnostic
 only records that the call returned. It makes no return-code or archive-open
 success claim.
 
-The owner subsequently confirmed that all garbs rendered after the alias fix on
-their AYN Thor installation. This is historical appearance confirmation, not
-exhaustive qualification of every DLC battle ability, progression path, save state,
-region or a new source build.
+The owner previously confirmed that all garbs rendered after the additive alias
+fix on their earlier modified AYN Thor installation. That historical appearance
+confirmation is not substituted for a new source-build appearance check, and
+does not qualify every DLC battle ability, progression path, save state or region.
+
+The own-ISO-seeded diagnostic APK
+(`c4417d595497fc7eaefbdd2345682d12384996e29a451806c56dbcf2e0378feb`)
+completed 276 seconds of precompilation plus a 3-second background pass during an
+**asynchronous** cold launch, with zero reported compilation errors, but its UI
+still showed unreadable white/blue placeholders. A separate fresh-cache
+diagnostic selected **synchronous** compilation manually and rendered the full
+title after skipping the waiting prompt with Start/Back.
+The release source now automatically selects synchronous startup for a newly
+installed seed or missing/header-only pipeline descriptions (12 bytes or fewer),
+then returns to normal asynchronous compilation on a later launch with populated
+descriptions. This Java startup selection makes no SDK/native renderer changes.
+
+The final automatic-bootstrap APK, version `0.1.0-ct-dlc`, **passed the bounded
+fresh-cache launch check**. It is 96,042,615 bytes, SHA256
+`9d4725bc0ca1e1890fc19fc71ac29b541d0f264f5eae6011839428eff7bccd13`.
+Internal and external shader caches were verified empty before launch; the app
+installed 17,654,756 shader bytes from an empty cache and logged automatic
+synchronous startup without a manual compilation-mode override. The full title
+was readable, with native CT controls ready and all switches off. Its nine native
+libraries matched the fresh source build used for the intermediate DLC checks.
+The final startup check and the intermediate model/archive checks have distinct
+scope; they do not qualify every DLC battle ability, progression path or region.
+The isolated test app was removed afterward, preserving the owner's working APK
+and existing saves.
+
+No compiled APK, extracted DLC, runtime header, shader seed, game data or save is
+supplied in the release; only source and package metadata are published.
 
 Japanese voice data is **not required** for these outfits. In the successful
 archive-table capture, the priority-0 voice `UPDATE` archive was disabled while

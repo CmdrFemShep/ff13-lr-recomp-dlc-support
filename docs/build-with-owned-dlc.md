@@ -14,6 +14,12 @@ DLC, content headers, generated game code, native game libraries or saves.
 **Keep your locally built APK private:** it contains code generated from your
 game and any DLC you selected.
 
+Quickstart also extracts a private first-boot shader seed from your own ISO and
+its decompressed executable image. These generated `.xsh`/`.psmeta` files stay
+in ignored local build folders and your private APK; no shader data is included
+in the public source download. The first launch still compiles Vulkan shader
+libraries for your device and driver. Runtime `.xpso` descriptions are optional.
+
 ## Requirements
 
 - Windows 10/11 x64, Git for Windows/Git Bash, Python 3.9 or newer, and Developer
