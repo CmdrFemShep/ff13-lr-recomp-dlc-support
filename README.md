@@ -6,11 +6,11 @@ This is [CmdrFemShep's fork](https://github.com/CmdrFemShep/ff13-lr-recomp-dlc-s
 These additions were developed with assistance from **ChatGPT Astra**. The original port and the projects it builds on remain credited below.
 
 > [!IMPORTANT]
-> **Beta release:** An earlier modified build works on my AYN Thor. I have not yet tested an APK compiled from this beta's exact source on the device; that check is planned for the next few days. Host/component checks are listed below, and the clean native build is still being verified.
+> **Beta release:** An earlier modified build works on my AYN Thor. I have not yet tested an APK compiled from this beta's exact source on the device; that check is planned for the next few days. The complete ISO-to-APK build has now passed PC verification; the checks are listed below.
 >
 > This is a **source-builder download**: supply your own supported ISO and optional DLC to build your private APK. No game or DLC files are included. APK links in the inherited documentation lead to **upstream releases**, which do not include this fork's new CT/DLC features.
 
-The earlier device build was made by modifying an existing APK and installing the DLC separately. This beta uses a clean source build from the owner's ISO and original DLC packages instead, so the exact APK produced by this workflow still needs its own device test. I'm busy with school and work right now and had chat gpt astra make this fork for now. I will update with the device test for the full release in a few days or a week depends on life.
+The earlier device build was made by modifying an existing APK and installing the DLC separately. This beta uses a clean source build from the owner's ISO and original DLC packages instead, so the exact APK produced by this workflow still needs its own device test.
 
 <p align="center">
   <img width="562" height="792" alt="Lightning Returns running on my AYN Thor with the earlier modified APK" src="https://github.com/user-attachments/assets/e733aae9-698b-4aa5-8325-14ed5f093e25" />
@@ -75,7 +75,7 @@ The source contribution was prepared against upstream main commit [`bc1590319ca0
 | DLC alias tests | All 36 aliases, idempotence, input rejection and destination preservation passed. One real-symlink fixture was skipped in the MSYS host environment. |
 | Owned-DLC staging and input preflight | 48 Node checks and 10 Python tests passed. All nine original containers staged and reverified; the Android installer passed a local 54-file install and idempotence check. No fixture game data is distributed. |
 | Android arm64 NDK component checks | CT engine and the exact JNI bridge linked without undefined symbols; the game-frame adapter and DLC helper/test compiled. |
-| Complete generated-game/ReXGlue/APK build | **In progress.** The Windows codegen CLI and complete Android arm64 Vulkan SDK have built successfully from source; the owned-ISO game/APK build is still being verified. |
+| Complete generated-game/ReXGlue/APK build | **Passed, 2 December 2026.** The Windows codegen CLI, Android arm64 Vulkan SDK, own-ISO codegen, all 240 native game/CT/DLC targets and complete APK built successfully from source. The published quickstart flow also completed with the verified toolchain cache, without an APK input or device actions. APK CRC/signature, six CT JNI exports and all 54 bundled DLC files plus manifest passed verification. |
 | Device validation of that complete source build | **Pending.** No APK from the newly ported source was deployed for these checks. |
 
 A **separate, earlier modified APK** had owner confirmation of Infinite Health/Fast Kill toggling and DLC garb models appearing on the Thor. Bounded checks also covered Gil, EP, ATB and selected-item quantities. Those results belong to that earlier implementation. They do not qualify this source build, every DLC battle ability or the advancing day-clock behavior.
