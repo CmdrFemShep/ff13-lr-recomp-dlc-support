@@ -814,6 +814,8 @@ public final class RuntimeActivity extends SDLActivity {
         File cacheRoot = new File(appRoot, "cache");
         File metadataRoot = new File(appRoot, "metadata");
         userRoot.mkdirs(); cacheRoot.mkdirs(); metadataRoot.mkdirs();
+        // The normal libmain is loaded now; apply saved CT requests before guest frames start.
+        CtNative.applySavedFlags(this);
         // Public APKs carry a shader cache, so the first start precompiles at the title (ShaderSeed).
         if (ShaderSeed.install(this, cacheRoot) && bootOverlay != null) bootOverlay.setFirstStart();
         java.util.ArrayList<String> args = new java.util.ArrayList<>(java.util.Arrays.asList(

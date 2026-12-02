@@ -135,10 +135,12 @@ final class CompanionScreen implements DisplayManager.DisplayListener {
 
     /** The Presentation window: full screen, no system bars, never focused. */
     private static final class Screen extends Presentation {
+        private final Activity owner;
         private final View content;
 
         Screen(Activity owner, Display display, View content) {
             super(owner, display);
+            this.owner = owner;
             this.content = content;
         }
 
@@ -157,7 +159,8 @@ final class CompanionScreen implements DisplayManager.DisplayListener {
                     | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
                     | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
             }
-            setContentView(content);
+            setContentView(owner instanceof RuntimeActivity
+                ? new CtPanel(getContext(), (RuntimeActivity) owner, content) : content);
             // The bottom screen never changes faster than ~10 times a second: its 60 Hz mode is enough.
             Display d = getDisplay();
             if (window != null && d != null) {
