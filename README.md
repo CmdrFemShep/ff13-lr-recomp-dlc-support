@@ -6,16 +6,12 @@ This is [CmdrFemShep's fork](https://github.com/CmdrFemShep/ff13-lr-recomp-dlc-s
 These additions were developed with assistance from **ChatGPT Astra**. The original port and the projects it builds on remain credited below.
 
 > [!IMPORTANT]
-> **Beta release:** An earlier modified build works on my AYN Thor. I have not yet tested an APK compiled from this beta's exact source on the device; that check is planned for the next few days. The complete ISO-to-APK build has now passed PC verification; the checks are listed below.
+> **Source release `v0.1.0-ct-dlc`:** Built from the owner's supported ISO and checked on an **AYN Thor on 2 December 2026**. The final private APK rendered a readable title from empty shader caches using its automatic startup mode, and the CT native controls were ready with switches off. The owner also confirmed DLC garb models in source-built tests. See [validation status](#validation-status) for the exact checks and remaining gameplay limits.
 >
 > This is a **source-builder download**: supply your own supported ISO and optional DLC to build your private APK. No game or DLC files are included. APK links in the inherited documentation lead to **upstream releases**, which do not include this fork's new CT/DLC features.
 
-The earlier device build was made by modifying an existing APK and installing the DLC separately. This beta uses a clean source build from the owner's ISO and original DLC packages instead, so the exact APK produced by this workflow still needs its own device test. I'm busy with school and work right now and had chat gpt astra make this fork for now. I will update with the device test for the full release in a few days or a week depends on life.
-
-<p align="center">
-  <img width="562" height="792" alt="Lightning Returns running on my AYN Thor with the earlier modified APK" src="https://github.com/user-attachments/assets/e733aae9-698b-4aa5-8325-14ed5f093e25" />
-</p>
-<p align="center"><em>The earlier modified APK running on my AYN Thor. Its device checks are separate from the source validation described here.</em></p>
+<p align="center"><img src="docs/images/source-build-dlc-thor.png" width="820" alt="Cosmocrator DLC garb rendered in Customize Schemata on the intermediate source-built APK running on the AYN Thor"></p>
+<p align="center"><em><strong>Source-built DLC appearance check, 2 December 2026.</strong> Cosmocrator renders in Customize Schemata on the intermediate source-built Thor test installation. The owner also confirmed the DLC garb models during this check.</em></p>
 
 ## What this fork adds
 
@@ -38,7 +34,7 @@ All six switches default off on a fresh installation; requested settings are rem
 See [CT controls, implementation and validation limits](docs/companion-ct.md) for the selection workflow and exact behavior.
 
 <p align="center"><img src="docs/images/companion-ct-thor-owner.png" width="500" alt="Earlier modified Lightning Returns build on the AYN Thor, showing the bottom-screen cheat menu and the CT button at the bottom right"></p>
-<p align="center"><em>Tap CT at the bottom right of the companion screen to open this menu. Owner photo of the earlier working Thor build; the APK built from this beta's exact source still awaits its device check.</em></p>
+<p align="center"><em>Tap CT at the bottom right of the companion screen to open this menu. This owner photo shows the earlier modified Thor build. The source-built CT interface has separate checks recorded below.</em></p>
 
 ### USA DLC garb compatibility
 
@@ -50,6 +46,10 @@ The [source-build workflow](docs/build-with-owned-dlc.md) accepts your own suppo
 - [Package versions, filenames, sizes and SHA256 metadata](docs/dlc-usa-garbs-manifest.json)
 
 Game dumps, DLC packages, keys, ownership records and saves are not supplied here.
+
+### First-start shader preparation
+
+The quickstart derives a private shader seed from your own disc and decompressed executable. No existing APK or another player's cache is required. On a launch that installs a new seed, or whose recorded pipeline descriptions are missing or contain only a header (12 bytes or fewer), the app selects **synchronous shader compilation for that launch** so first-use UI textures are drawn. Later launches with populated pipeline descriptions explicitly return to normal asynchronous compilation. The shader data stays in ignored local build output and your private APK; this source download includes only the preparation and startup code. No SDK or native renderer change is required for this startup selection.
 
 ## Supported game
 
@@ -66,7 +66,7 @@ Other regions and title updates are untested. A DLC package's “World” label 
 
 ## Validation status
 
-The source contribution was prepared against upstream main commit [`bc1590319ca01b1ee8f68c7a94f98a8b8ff7909a`](https://github.com/Lazaer-YZY/ff13-lr-recomp/commit/bc1590319ca01b1ee8f68c7a94f98a8b8ff7909a), with v1.2.6 used as a reference. The checks below describe that source port.
+The source contribution was prepared against upstream main commit [`bc1590319ca01b1ee8f68c7a94f98a8b8ff7909a`](https://github.com/Lazaer-YZY/ff13-lr-recomp/commit/bc1590319ca01b1ee8f68c7a94f98a8b8ff7909a), with v1.2.6 used as a reference. Checks on 2 December 2026 distinguish the intermediate source-built test APK from the final local release APK. The private APKs and their bundled game, DLC and shader data are not distributed.
 
 | Check | Result |
 |---|---|
@@ -76,11 +76,27 @@ The source contribution was prepared against upstream main commit [`bc1590319ca0
 | Owned-DLC staging and input preflight | 48 Node checks and 10 Python tests passed. All nine original containers staged and reverified; the Android installer passed a local 54-file install and idempotence check. No fixture game data is distributed. |
 | Android arm64 NDK component checks | CT engine and the exact JNI bridge linked without undefined symbols; the game-frame adapter and DLC helper/test compiled. |
 | Complete generated-game/ReXGlue/APK build | **Passed, 2 December 2026.** The Windows codegen CLI, Android arm64 Vulkan SDK, own-ISO codegen, all 240 native game/CT/DLC targets and complete APK built successfully from source. The published quickstart flow also completed with the verified toolchain cache, without an APK input or device actions. APK CRC/signature, six CT JNI exports and all 54 bundled DLC files plus manifest passed verification. |
-| Device validation of that complete source build | **Pending.** No APK from the newly ported source was deployed for these checks. |
+| Private first-boot shader preparation | The own-ISO scan found **7,590 shaders: 215 vertex and 7,375 pixel**, with **0 unreadable archives**. **Nine focused synthetic host tests passed**, including new-seed, missing/header-only pipeline descriptions and populated-cache startup selection. The quickstart stages the privately derived shaders and pixel metadata; runtime pipeline descriptions are optional and GPU pipelines still compile on the device. No shader payload is committed. |
+| Intermediate source-built APK launch | A separate `.ctbeta` installation, with its beta.1 native core verified, reached the title and the Ark using a cloned copy of the owner's save. These observations precede the final shader-seed rebuild. |
+| Intermediate source-built CT checks | All six UI switches were toggled on/off and their preference masks **7 / 56** were checked. The player ATB flag changed from `0` to `0x80000000` on enabling ATB. Gil changed from **3,540 to 999,999,999**. These are bounded UI/state checks, not combat qualification of every switch. |
+| Intermediate source-built DLC integration | Installed all **54 bundled files**, created **36 missing aliases**, and parsed all **18 expected outfit archives** with `enabled = 1`, priority **2**. The owner confirmed DLC garb models rendered; **Cosmocrator** is shown in the source-build screenshot above. |
+| Cold-cache diagnosis | The initial **asynchronous** cold launch completed **276 seconds** of shader precompilation plus a **3-second** background pass with zero reported compilation errors, but its UI still showed unreadable white/blue placeholders. A separate fresh-cache diagnostic selected **synchronous** compilation manually; after skipping the waiting prompt with Start/Back, the complete title rendered correctly. This motivated the automatic startup selection verified below. |
+| Final automatic-bootstrap APK | **Passed the bounded fresh-cache launch check.** Version `0.1.0-ct-dlc`, **96,042,615 bytes**, SHA256 `9d4725bc0ca1e1890fc19fc71ac29b541d0f264f5eae6011839428eff7bccd13`. Internal and external caches were verified empty before launch; the app installed **17,654,756 shader bytes from an empty cache** and logged automatic synchronous startup, without a manual compilation-mode override. The full title was readable and the lower-screen CT native controls were ready with all switches off. Its nine native libraries matched the fresh source build used for the intermediate checks. |
 
-A **separate, earlier modified APK** had owner confirmation of Infinite Health/Fast Kill toggling and DLC garb models appearing on the Thor. Bounded checks also covered Gil, EP, ATB and selected-item quantities. Those results belong to that earlier implementation. They do not qualify this source build, every DLC battle ability or the advancing day-clock behavior.
+These checks do not include source-built Infinite Health/Fast Kill in combat, spending EP, selected-item writes or an advancing day-clock Freeze Timer test. The confirmed garb appearance does not qualify every DLC battle ability or progression path. Other regions/title updates remain untested. The final test installation was removed after qualification; the owner's working APK and existing saves were preserved.
+
+A **separate, earlier modified APK** had owner confirmation of Infinite Health/Fast Kill toggling in combat and DLC garb models appearing on the Thor, plus bounded checks of Gil, EP, ATB and selected-item quantities. Those historical results belong to that earlier implementation and are not substituted for the source-build checks above.
 
 The upstream screenshots, benchmark figures and release instructions retained below describe the **original port**. They are not additional test results for this fork.
+
+**Historical beta note, 2 December 2026:**
+
+> I'm busy with school and work right now and had chat gpt astra make this fork for now. I will update with the device test for the full release in a few days or a week depends on life.
+
+<p align="center">
+  <img width="562" height="792" alt="Lightning Returns running on my AYN Thor with the earlier modified APK" src="https://github.com/user-attachments/assets/e733aae9-698b-4aa5-8325-14ed5f093e25" />
+</p>
+<p align="center"><em>The earlier modified APK running on my AYN Thor. Its device checks are separate from the source validation described here.</em></p>
 
 ## Build this fork
 
@@ -121,7 +137,7 @@ This fork retains the original project's [GNU GPL v3 license](LICENSE) and upstr
 
 ## Original project README
 
-The complete original README below is preserved from [Lazaer-YZY's upstream source](https://github.com/Lazaer-YZY/ff13-lr-recomp/blob/bc1590319ca01b1ee8f68c7a94f98a8b8ff7909a/README.md), including its credits. Its release links, benchmarks and compatibility claims describe the original port. Use the fork-specific ISO/DLC build instructions above for this beta.
+The complete original README below is preserved from [Lazaer-YZY's upstream source](https://github.com/Lazaer-YZY/ff13-lr-recomp/blob/bc1590319ca01b1ee8f68c7a94f98a8b8ff7909a/README.md), including its credits. Its release links, benchmarks and compatibility claims describe the original port. Use the fork-specific ISO/DLC build instructions above for this release.
 
 ---
 
