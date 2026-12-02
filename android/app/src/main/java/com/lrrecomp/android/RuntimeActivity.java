@@ -828,7 +828,15 @@ public final class RuntimeActivity extends SDLActivity {
         // The normal libmain is loaded now; apply saved CT requests before guest frames start.
         CtNative.applySavedFlags(this);
         // Public APKs carry a shader cache, so the first start precompiles at the title (ShaderSeed).
-        if (ShaderSeed.install(this, cacheRoot) && bootOverlay != null) bootOverlay.setFirstStart();
+        boolean seededShaders = ShaderSeed.install(this, cacheRoot);
+        if (seededShaders && bootOverlay != null) bootOverlay.setFirstStart();
+        boolean synchronousBootstrap = ShaderSeed.needsSynchronousBootstrap(cacheRoot, seededShaders);
+        // Explicitly restore the default on a warm restart within the same Android process.
+        nativeSetenv("REX_ASYNC_SHADER_COMPILATION", synchronousBootstrap ? "false" : "true");
+        if (synchronousBootstrap) {
+            android.util.Log.i("LRShaderSeed", "Synchronous cache bootstrap for this launch: "
+                + "first-use UI textures must be drawn rather than skipped while their pipelines compile.");
+        }
         java.util.ArrayList<String> args = new java.util.ArrayList<>(java.util.Arrays.asList(
             "--game_data_root=" + game.getAbsolutePath(),
             "--user_data_root=" + userRoot.getAbsolutePath(),
