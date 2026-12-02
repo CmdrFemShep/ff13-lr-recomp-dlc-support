@@ -2,13 +2,15 @@
 # Builds and installs the ReXGlue SDK for the Windows host (codegen CLI + Windows runtime for the debug harness).
 # Usage: bash /c/lr/tools/build_sdk_host.sh [configure|build|install|all]   (default all)
 # Output: build tree C:\lr\sdk\rexglue-sdk\out\build\win-amd64, install prefix C:\dev\rexglue
-set -u
+set -euo pipefail
 source /c/lr/tools/env.sh
 SDK=/c/lr/sdk/rexglue-sdk
-BUILD=$SDK/out/build/win-amd64
+# quickstart disables MSYS argument rewriting; native CMake needs a Windows path.
+BUILD=$(cygpath -m "$SDK/out/build/win-amd64")
 PREFIX='C:/dev/rexglue'
 LOG=/c/lr/out/logs/build_sdk_host.log
 step=${1:-all}
+case "$step" in configure|build|install|all) ;; *) echo "Unknown build step: $step" >&2; exit 2 ;; esac
 mkdir -p /c/lr/out/logs
 {
 echo "=== build_sdk_host $step start $(date) ==="
@@ -20,16 +22,16 @@ if [ "$step" = configure ] || [ "$step" = all ]; then
     -DCMAKE_SHARED_LINKER_FLAGS=-fuse-ld=lld \
     -DCMAKE_MODULE_LINKER_FLAGS=-fuse-ld=lld \
     -DCMAKE_RC_COMPILER=llvm-rc \
-    -DREXGLUE_USE_VULKAN=ON \
+    -DREXGLUE_USE_VULKAN=OFF \
     -DREXGLUE_ENABLE_TRACY=OFF \
     || { echo "CONFIGURE FAILED"; exit 1; }
 fi
 if [ "$step" = build ] || [ "$step" = all ]; then
-  cmake --build "$BUILD" --config Release --parallel 8 || { echo "BUILD FAILED"; exit 1; }
+  cmake --build "$BUILD" --config Release --parallel "${JOBS:-8}" || { echo "BUILD FAILED"; exit 1; }
 fi
 if [ "$step" = install ] || [ "$step" = all ]; then
   cmake --install "$BUILD" --config Release || { echo "INSTALL FAILED"; exit 1; }
-  ls "$PREFIX/bin" | head
+  ls "$PREFIX/bin"
 fi
 echo "=== build_sdk_host $step end $(date) ==="
 } 2>&1 | tee -a "$LOG"

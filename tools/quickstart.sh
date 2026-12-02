@@ -13,13 +13,22 @@
 set -euo pipefail
 export MSYS_NO_PATHCONV=1
 
-ISO=""; INSTALL=0
-for a in "$@"; do
-  case "$a" in
+ISO=""; INSTALL=0; DLC_INPUTS=()
+while [ $# -gt 0 ]; do
+  case "$1" in
     --install) INSTALL=1 ;;
-    -h|--help) sed -n '2,13p' "$0"; exit 0 ;;
-    *) ISO="$a" ;;
+    --iso) shift; [ $# -gt 0 ] || { echo '--iso requires a path' >&2; exit 2; }; ISO="$1" ;;
+    --dlc|--dlc-dir) shift; [ $# -gt 0 ] || { echo '--dlc requires an extracted package file or directory' >&2; exit 2; }; DLC_INPUTS+=("$(cygpath -m "$1")") ;;
+    -h|--help)
+      sed -n '2,13p' "$0"
+      printf '\nOptional DLC: append --dlc /path/to/your/extracted/packages (repeatable).\n'
+      printf 'Only the nine documented USA-compatible outfit packages are supported.\n'
+      printf 'Your ISO and DLC stay local; see docs/build-with-owned-dlc.md.\n'
+      exit 0 ;;
+    -*) echo "Unknown option: $1 (see --help)" >&2; exit 2 ;;
+    *) [ -z "$ISO" ] || { echo 'Pass one ISO; use --dlc for DLC inputs.' >&2; exit 2; }; ISO="$1" ;;
   esac
+  shift
 done
 
 step() { printf '\n\033[1;36m==> %s\033[0m\n' "$*"; }
@@ -28,12 +37,25 @@ die()  { printf '\n\033[1;31mERROR: %s\033[0m\n' "$*" >&2; exit 1; }
 
 # --- 0. The scripts expect the repository at C:\lr (space-free paths for the NDK and Gradle). ---
 HERE=$(cd "$(dirname "$0")/.." && pwd -W)
+command -v python >/dev/null || die "Python 3 not found on PATH (install it from python.org, tick 'Add to PATH')."
+# Reject a wrong disc before downloading/building any toolchains. Windows Python
+# needs native paths when MSYS_NO_PATHCONV is set for the rest of this workflow.
+if [ -n "$ISO" ]; then
+  ISO=$(cygpath -m "$ISO")
+  [ -f "$ISO" ] || die "ISO not found: $ISO"
+  python -I "$HERE/tools/verify_usa_iso.py" "$ISO" || die "Unsupported or damaged USA ISO"
+fi
 if [ ! -f /c/lr/lr_manifest.toml ]; then
   step "Linking C:\\lr -> $HERE"
   [ -e /c/lr ] && die "C:\\lr exists but is not this repository. Move it away and re-run."
-  powershell.exe -NoProfile -Command "New-Item -ItemType Junction -Path 'C:\\lr' -Target '$HERE' | Out-Null" \
+  LR_QUICKSTART_HERE="$HERE" powershell.exe -NoProfile -Command \
+    'New-Item -ItemType Junction -Path C:\lr -Target $env:LR_QUICKSTART_HERE | Out-Null' \
     || die "could not create the C:\\lr junction"
 fi
+# A different existing checkout must never be built by accident.
+[ "$(cd /c/lr && pwd -W)" = "$HERE" ] || \
+  [ "$(python -c 'import os,sys; print(os.path.samefile(sys.argv[1],sys.argv[2]))' "$HERE" C:/lr)" = True ] || \
+  die "C:\\lr points to another checkout; use this fork at C:\\lr."
 cd /c/lr
 command -v python >/dev/null || die "Python 3 not found on PATH (install it from python.org, tick 'Add to PATH')."
 command -v git >/dev/null || die "git not found (run this from Git Bash)."
@@ -66,9 +88,10 @@ set +u; source /c/lr/tools/env.sh >/dev/null || true; set -u
 step "2/8 ReXGlue SDK v0.10.1 + patches/rexglue-sdk (into C:\\lr\\sdk\\rexglue-sdk)"
 if [ -d sdk/rexglue-sdk/.git ]; then skip "sdk/rexglue-sdk; delete it to start over"
 else
-  git -c core.symlinks=true clone --recurse-submodules https://github.com/rexglue/rexglue-sdk.git sdk/rexglue-sdk
+  git -c core.symlinks=true clone --no-checkout https://github.com/rexglue/rexglue-sdk.git sdk/rexglue-sdk
   git -C sdk/rexglue-sdk checkout -b lr-android 546a082
   git -C sdk/rexglue-sdk -c user.name=quickstart -c user.email=quickstart@localhost am --quiet /c/lr/patches/rexglue-sdk/*.patch
+  git -C sdk/rexglue-sdk submodule update --init --recursive
   bash tools/fix_symlinks.sh /c/lr/sdk/rexglue-sdk || true
 fi
 
@@ -76,6 +99,7 @@ fi
 step "3/8 Recompiler for the PC (C:\\dev\\rexglue)"
 if [ -x /c/dev/rexglue/bin/rexglue.exe ]; then skip "C:\\dev\\rexglue\\bin\\rexglue.exe"
 else bash tools/build_sdk_host.sh all; fi
+[ -x /c/dev/rexglue/bin/rexglue.exe ] || die "Host recompiler was not produced; see C:/dev/logs and out/logs before retrying"
 
 # --- 4. Android runtime into C:\dev\rexglue-android. ---
 step "4/8 Runtime for Android (C:\\dev\\rexglue-android)"
@@ -85,19 +109,39 @@ else
     && cmake --build out/build/android-arm64 --target install --parallel "${JOBS:-8}") > /c/lr/out/logs/android_sdk_build.log 2>&1 \
     || die "Android runtime build failed, see C:/lr/out/logs/android_sdk_build.log"
 fi
+[ -f /c/dev/rexglue-android/lib/librexruntime.so ] || die "Android SDK runtime was not produced"
 
 # --- 5. Game files from your ISO. ---
 XEX="Input - Data/extracted/default.xex"
 step "5/8 Game files (Input - Data\\extracted)"
-if [ -f "$XEX" ]; then skip "$XEX"
+if [ -n "$ISO" ]; then
+  python -I tools/verify_usa_iso.py "$ISO" --extract-to "Input - Data/extracted" \
+    || die "Game extraction failed; rerun with your ISO to resume"
 else
-  [ -n "$ISO" ] || die "pass the path to your Lightning Returns (USA) ISO: bash tools/quickstart.sh /path/to/game.iso"
-  [ -f "$ISO" ] || die "ISO not found: $ISO"
-  python -I tools/xdvdfs.py "$ISO" extract "Input - Data/extracted"
+  python -I tools/verify_usa_iso.py --verify-extracted "Input - Data/extracted" \
+    || die "Pass your supported ISO to complete or verify the game extraction"
 fi
 want=52d3c11378fa041e086dabfd79994e7eaa63e47f28e5c98878c71573823d5afb
 have=$(sha256sum "$XEX" | cut -d' ' -f1)
-[ "$have" = "$want" ] || printf '    \033[1;33mWARNING: default.xex is not the tested USA disc release (sha256 %s).\n    Other releases need their own manifest; the build will likely fail or crash.\033[0m\n' "$have"
+[ "$have" = "$want" ] || die "Unsupported default.xex (SHA256 $have). Use the documented USA disc, XEX 0.0.0.8, without a title update."
+
+# Optional private DLC is verified and bundled only in the owner's local APK.
+# No original package, generated content header or extracted asset belongs in git.
+if [ ${#DLC_INPUTS[@]} -gt 0 ]; then
+  step "Preparing your optional outfit DLC for this local APK"
+  NODE_EXE=$(python -I tools/ensure_node.py) || die "Could not prepare Node for the DLC importer"
+  dlc_args=()
+  for dlc_input in "${DLC_INPUTS[@]}"; do dlc_args+=(--input "$dlc_input"); done
+  DLC_OUTPUT=$(python -c 'import os; print(os.path.realpath("android/app/src/main/assets/owned_dlc").replace(chr(92),"/"))')
+  "$NODE_EXE" tools/prepare_owned_dlc.cjs "${dlc_args[@]}" \
+    --output "$DLC_OUTPUT" || die "DLC validation failed; no new APK was built"
+elif [ -f android/app/src/main/assets/owned_dlc/manifest.json ]; then
+  step "Reusing the previously staged private DLC selection"
+  NODE_EXE=$(python -I tools/ensure_node.py) || die "Could not prepare Node for the DLC importer"
+  DLC_OUTPUT=$(python -c 'import os; print(os.path.realpath("android/app/src/main/assets/owned_dlc").replace(chr(92),"/"))')
+  "$NODE_EXE" tools/prepare_owned_dlc.cjs --verify-output "$DLC_OUTPUT" || die "Existing DLC staging failed validation"
+  echo "    See docs/build-with-owned-dlc.md before changing/removing that selection."
+fi
 
 # --- 6. Recompile the game's PowerPC code to C++ (~5 min). ---
 step "6/8 Recompiling default.xex to C++ (generated\\, ~5 min)"
@@ -117,6 +161,7 @@ APK=android/app/build/outputs/apk/debug/app-debug.apk
 bash tools/build_android.sh configure build stage apk
 [ -f "$APK" ] || die "no APK at $APK; see C:/lr/out/logs/android_lr_*.log"
 step "8/8 Done: C:\\lr\\$APK"
+printf '\nThis APK was built locally from your game inputs. Do not publish it or its private DLC assets.\n'
 
 # --- Optional: install on the device and copy the game files (7 GB). ---
 if [ "$INSTALL" = 1 ]; then
