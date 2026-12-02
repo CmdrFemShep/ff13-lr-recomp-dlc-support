@@ -56,7 +56,7 @@ do not mean every base region or update is supported.
 
 ## Original file layout
 
-This change does not add an Android DLC import screen or a raw STFS extractor.
+The Android app has no raw Xbox DLC file picker. The [local source-build workflow](build-with-owned-dlc.md) now includes a strict STFS importer for these nine original packages and can bundle your selected content into your private APK.
 It operates on packages already extracted into the runtime's configured content
 tree, with their matching runtime metadata supplied from your own installation.
 Selecting a raw `LIVE` container in the ISO importer is not supported. The alias
