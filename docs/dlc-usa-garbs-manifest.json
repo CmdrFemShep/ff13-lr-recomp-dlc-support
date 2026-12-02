@@ -1,0 +1,431 @@
+{
+  "formatVersion": 1,
+  "scope": "Nine original World-labelled outfit DLC containers used with the tested USA Xbox 360 base. Metadata only; no game data or ownership records.",
+  "baseGame": {
+    "titleId": "5351081B",
+    "mediaId": "4A99274C",
+    "xexVersion": "0.0.0.8",
+    "titleUpdate": "none",
+    "defaultXexSha256": "52d3c11378fa041e086dabfd79994e7eaa63e47f28e5c98878c71573823d5afb"
+  },
+  "hashSemantics": {
+    "containerSha256": "SHA256 of the complete original STFS container, not its outer ZIP.",
+    "headerContentId": "The original 20-byte XContentHeader.content_id descriptor at offset0x32C, encoded as40hex characters. Distinct from containerSha256 and any separately calculated header hash. The observed descriptor equals the first40characters of containerFilename; its trailing53 remains part of the filename.",
+    "fileSha256": "SHA256 of the exact extracted file. Its usaAliasFilename, when present, identifies a byte-identical alternate filename, so the same SHA256 applies.",
+    "packageVersionFields": "mediaId, version and baseVersion are raw stored hexadecimal package fields. Package mediaId00000000 is distinct from baseGame.mediaId4A99274C; zero versions do not imply all-region or title-update compatibility."
+  },
+  "totals": {
+    "outfitContainers": 9,
+    "containerBytes": 44834816,
+    "originalExtractedFiles": 45,
+    "usaAliasFiles": 36,
+    "usaAliasBytes": 43956264
+  },
+  "packages": [
+    {
+      "displayName": "FFX Yuna",
+      "packIdentifier": "0000001",
+      "containerFilename": "25094DC649BFF935AE16038B471CF29766C6685C53",
+      "containerBytes": 4276224,
+      "containerSha256": "e7afe7cdb889b100fffc775e7c0c895220ad74781a208401f6fe7c584cb90d5d",
+      "headerContentId": "25094DC649BFF935AE16038B471CF29766C6685C",
+      "contentType": "00000002",
+      "titleId": "5351081B",
+      "mediaId": "00000000",
+      "version": "00000000",
+      "baseVersion": "00000000",
+      "metadataVersion": 2,
+      "files": [
+        {
+          "filename": "filelist_p0000001img_e.x360.bin",
+          "bytes": 1168,
+          "sha256": "aec7a68a1b75219758c6ec18f6837eaffe588c451989e7b851d34d5a1f3f7d8d",
+          "usaAliasFilename": "filelist_p0000001img_u.x360.bin"
+        },
+        {
+          "filename": "filelist_p0000001scr_e.x360.bin",
+          "bytes": 176,
+          "sha256": "2cb6c3fc02c77d218627862edd034552064f793f1ef2bded654f16a76207203d",
+          "usaAliasFilename": "filelist_p0000001scr_u.x360.bin"
+        },
+        {
+          "filename": "identifier",
+          "bytes": 9,
+          "sha256": "6b6b57b210131584b9d77d4633c1c9ac49060defa3d02c3ee9a73903f2e19836"
+        },
+        {
+          "filename": "white_p0000001img_e.x360.bin",
+          "bytes": 4173824,
+          "sha256": "dfff326862938152306fe6d83b7b003decac204a89055ff0968c3026577f1ea7",
+          "usaAliasFilename": "white_p0000001img_u.x360.bin"
+        },
+        {
+          "filename": "white_p0000001scr_e.x360.bin",
+          "bytes": 6144,
+          "sha256": "a47cead2d6e5f3d287685c32e917d6401d1ee65da7ca6189b770cd2325b42cec",
+          "usaAliasFilename": "white_p0000001scr_u.x360.bin"
+        }
+      ]
+    },
+    {
+      "displayName": "FFX-2 Yuna",
+      "packIdentifier": "0000002",
+      "containerFilename": "70B94D3CD7C5CD4A546902087356F279C9DE7B5C53",
+      "containerBytes": 5099520,
+      "containerSha256": "26101e54b5ab7bc4757e29447a3a43cdc2cce43fa95807ff76b0d955c8a70a81",
+      "headerContentId": "70B94D3CD7C5CD4A546902087356F279C9DE7B5C",
+      "contentType": "00000002",
+      "titleId": "5351081B",
+      "mediaId": "00000000",
+      "version": "00000000",
+      "baseVersion": "00000000",
+      "metadataVersion": 2,
+      "files": [
+        {
+          "filename": "filelist_p0000002img_e.x360.bin",
+          "bytes": 1176,
+          "sha256": "f9eaa2b9ec1d6d2cac9f25dd3facd0b0c47710ff33a2762d6595e212c9c16f90",
+          "usaAliasFilename": "filelist_p0000002img_u.x360.bin"
+        },
+        {
+          "filename": "filelist_p0000002scr_e.x360.bin",
+          "bytes": 208,
+          "sha256": "140f570f096eddc71a301b98f389181bfab87a1ff2ea6c19d254a1fdd9081181",
+          "usaAliasFilename": "filelist_p0000002scr_u.x360.bin"
+        },
+        {
+          "filename": "identifier",
+          "bytes": 9,
+          "sha256": "c391cf97a60a74521b347a16f673668a3e346dea4734e144da228feac426d41d"
+        },
+        {
+          "filename": "white_p0000002img_e.x360.bin",
+          "bytes": 4986880,
+          "sha256": "b89a4911a6b9aa19ebfeca5700e1defaa6b84219c239be5f2ac937c0543bd91c",
+          "usaAliasFilename": "white_p0000002img_u.x360.bin"
+        },
+        {
+          "filename": "white_p0000002scr_e.x360.bin",
+          "bytes": 10240,
+          "sha256": "b869def975decf64cbae6ce285871b42334ba5d3d7a4f6396d5ec7f44b70ab48",
+          "usaAliasFilename": "white_p0000002scr_u.x360.bin"
+        }
+      ]
+    },
+    {
+      "displayName": "FFVII Aerith",
+      "packIdentifier": "0000003",
+      "containerFilename": "D9C56B66F61153F14AFD7CBF7AA31FB6EE0F80E353",
+      "containerBytes": 4001792,
+      "containerSha256": "99e951847d87d3e53fd33cd30f5ee4254fd7725c2f760759510ce05ddccaccbc",
+      "headerContentId": "D9C56B66F61153F14AFD7CBF7AA31FB6EE0F80E3",
+      "contentType": "00000002",
+      "titleId": "5351081B",
+      "mediaId": "00000000",
+      "version": "00000000",
+      "baseVersion": "00000000",
+      "metadataVersion": 2,
+      "files": [
+        {
+          "filename": "filelist_p0000003img_e.x360.bin",
+          "bytes": 1176,
+          "sha256": "2ea0f637482711360ddf9897ea16a9eeb1d560a2c51be6447d5177631002d43c",
+          "usaAliasFilename": "filelist_p0000003img_u.x360.bin"
+        },
+        {
+          "filename": "filelist_p0000003scr_e.x360.bin",
+          "bytes": 208,
+          "sha256": "2212dd7c591d5d2d2d63e54d4436f795decb1acd9ffe56a8a83b00103413bb34",
+          "usaAliasFilename": "filelist_p0000003scr_u.x360.bin"
+        },
+        {
+          "filename": "identifier",
+          "bytes": 9,
+          "sha256": "62c5fe43a5685aa5fc9951275c72bc0ad03e5328060083dc1514735f52ff1266"
+        },
+        {
+          "filename": "white_p0000003img_e.x360.bin",
+          "bytes": 3899392,
+          "sha256": "3f346fea997691f40ef608e10637a95033b27665d62d94ad01be82d348ec1457",
+          "usaAliasFilename": "white_p0000003img_u.x360.bin"
+        },
+        {
+          "filename": "white_p0000003scr_e.x360.bin",
+          "bytes": 10240,
+          "sha256": "3dd0c670e1774c28f352e6d14a9cf5b1307a873992b5a591e1e6389a01387e37",
+          "usaAliasFilename": "white_p0000003scr_u.x360.bin"
+        }
+      ]
+    },
+    {
+      "displayName": "FFVII Cloud",
+      "packIdentifier": "0000004",
+      "containerFilename": "1BB2B8A929615BAEC25B293625EA2C9B3C8BD62953",
+      "containerBytes": 4333568,
+      "containerSha256": "4f31b3e18aee1e7b9e1a37cec671812ae8ce0cf77002c619d7d88a64951e0e5f",
+      "headerContentId": "1BB2B8A929615BAEC25B293625EA2C9B3C8BD629",
+      "contentType": "00000002",
+      "titleId": "5351081B",
+      "mediaId": "00000000",
+      "version": "00000000",
+      "baseVersion": "00000000",
+      "metadataVersion": 2,
+      "files": [
+        {
+          "filename": "filelist_p0000004img_e.x360.bin",
+          "bytes": 1192,
+          "sha256": "1099e8478c68e739ab7ed0e12149127aca9c5d7f133c5fc1003fb5e09eadea8e",
+          "usaAliasFilename": "filelist_p0000004img_u.x360.bin"
+        },
+        {
+          "filename": "filelist_p0000004scr_e.x360.bin",
+          "bytes": 208,
+          "sha256": "f8f62432b250230cbb63a312d0e0f375168617f46f63c178bede993a4ed529d9",
+          "usaAliasFilename": "filelist_p0000004scr_u.x360.bin"
+        },
+        {
+          "filename": "identifier",
+          "bytes": 9,
+          "sha256": "bd58cf3eea68d1f78e6ad7db4cc90f10f6f1dd0b8b334fdb6ff5f59964755e22"
+        },
+        {
+          "filename": "white_p0000004img_e.x360.bin",
+          "bytes": 4225024,
+          "sha256": "f29ba39969bb986ec0efb9196bd4aa00d437fba5b26200c1028313192fcca26c",
+          "usaAliasFilename": "white_p0000004img_u.x360.bin"
+        },
+        {
+          "filename": "white_p0000004scr_e.x360.bin",
+          "bytes": 10240,
+          "sha256": "ed8a48b0b60b15a2642d40377a4e2f5d20ea20086fe4df8e9248b2cd3e875438",
+          "usaAliasFilename": "white_p0000004scr_u.x360.bin"
+        }
+      ]
+    },
+    {
+      "displayName": "Shining Prince",
+      "packIdentifier": "0000006",
+      "containerFilename": "9D8A1D0AD40C07492C01ECCFA6B70D280BF6F6C653",
+      "containerBytes": 3796992,
+      "containerSha256": "dc63af9f105c35856f821c6dfda449e44a0070a7d8fa43ae552a5bdf2ff33ba8",
+      "headerContentId": "9D8A1D0AD40C07492C01ECCFA6B70D280BF6F6C6",
+      "contentType": "00000002",
+      "titleId": "5351081B",
+      "mediaId": "00000000",
+      "version": "00000000",
+      "baseVersion": "00000000",
+      "metadataVersion": 2,
+      "files": [
+        {
+          "filename": "filelist_p0000006img_e.x360.bin",
+          "bytes": 1336,
+          "sha256": "e0fd0a542031fa7353394650c055cbbff889d625185d71e918776711fe52bcbe",
+          "usaAliasFilename": "filelist_p0000006img_u.x360.bin"
+        },
+        {
+          "filename": "filelist_p0000006scr_e.x360.bin",
+          "bytes": 208,
+          "sha256": "26604f57f9a4f38b8875ceea6e5eba9e66f873427394794a127678b0e8b0fbcc",
+          "usaAliasFilename": "filelist_p0000006scr_u.x360.bin"
+        },
+        {
+          "filename": "identifier",
+          "bytes": 9,
+          "sha256": "19537266084b916a5d724e0f052e9a436c6c97b41f034e0aa0604fdbe25c6425"
+        },
+        {
+          "filename": "white_p0000006img_e.x360.bin",
+          "bytes": 3684352,
+          "sha256": "1e7bb2836e6e3037f935200722dc9263ea9817fb2f987f88e142ba1534658e2b",
+          "usaAliasFilename": "white_p0000006img_u.x360.bin"
+        },
+        {
+          "filename": "white_p0000006scr_e.x360.bin",
+          "bytes": 20480,
+          "sha256": "a2a89c19d27641f942709f707c16d24c7ee9c09b17316d05edc3b8068d0e64ac",
+          "usaAliasFilename": "white_p0000006scr_u.x360.bin"
+        }
+      ]
+    },
+    {
+      "displayName": "Dark Samurai",
+      "packIdentifier": "0000009",
+      "containerFilename": "9268DFE0E320D8B65CD04BCBF0F78E6B7D28A9BC53",
+      "containerBytes": 3833856,
+      "containerSha256": "00a43fd1672dd65180102d98e6fb44e5ab4e0a7d71285cb1ae6d626dbb89c36f",
+      "headerContentId": "9268DFE0E320D8B65CD04BCBF0F78E6B7D28A9BC",
+      "contentType": "00000002",
+      "titleId": "5351081B",
+      "mediaId": "00000000",
+      "version": "00000000",
+      "baseVersion": "00000000",
+      "metadataVersion": 2,
+      "files": [
+        {
+          "filename": "filelist_p0000009img_e.x360.bin",
+          "bytes": 1336,
+          "sha256": "3b72efb36ff0799b065746acaa7081720d3311a1c75ef88ad0bd2b7c2eb88dcc",
+          "usaAliasFilename": "filelist_p0000009img_u.x360.bin"
+        },
+        {
+          "filename": "filelist_p0000009scr_e.x360.bin",
+          "bytes": 208,
+          "sha256": "26604f57f9a4f38b8875ceea6e5eba9e66f873427394794a127678b0e8b0fbcc",
+          "usaAliasFilename": "filelist_p0000009scr_u.x360.bin"
+        },
+        {
+          "filename": "identifier",
+          "bytes": 9,
+          "sha256": "e6892345c83b3a8ca27ba654c2cbb7a47a5c5110973e9c3291457c88c6e040da"
+        },
+        {
+          "filename": "white_p0000009img_e.x360.bin",
+          "bytes": 3723264,
+          "sha256": "61a73e9a4eaf11a7f922f75ccef9ebdcef2ca1fb9f919ecb72e05344f3bf54ca",
+          "usaAliasFilename": "white_p0000009img_u.x360.bin"
+        },
+        {
+          "filename": "white_p0000009scr_e.x360.bin",
+          "bytes": 20480,
+          "sha256": "a2a89c19d27641f942709f707c16d24c7ee9c09b17316d05edc3b8068d0e64ac",
+          "usaAliasFilename": "white_p0000009scr_u.x360.bin"
+        }
+      ]
+    },
+    {
+      "displayName": "Art of War",
+      "packIdentifier": "0000010",
+      "containerFilename": "83390E42A6FDEE760278559CE66649F64C09101D53",
+      "containerBytes": 3809280,
+      "containerSha256": "dc850784d0cac588d6d6a532d181daab056c55acff181d852368dba7d8fc4a38",
+      "headerContentId": "83390E42A6FDEE760278559CE66649F64C09101D",
+      "contentType": "00000002",
+      "titleId": "5351081B",
+      "mediaId": "00000000",
+      "version": "00000000",
+      "baseVersion": "00000000",
+      "metadataVersion": 2,
+      "files": [
+        {
+          "filename": "filelist_p0000010img_e.x360.bin",
+          "bytes": 1336,
+          "sha256": "9bb06c457bb7e09401f975edd8b37007b7c3f5277b0272399689aa63c3414ab3",
+          "usaAliasFilename": "filelist_p0000010img_u.x360.bin"
+        },
+        {
+          "filename": "filelist_p0000010scr_e.x360.bin",
+          "bytes": 208,
+          "sha256": "26604f57f9a4f38b8875ceea6e5eba9e66f873427394794a127678b0e8b0fbcc",
+          "usaAliasFilename": "filelist_p0000010scr_u.x360.bin"
+        },
+        {
+          "filename": "identifier",
+          "bytes": 9,
+          "sha256": "7f3f37f05814e81eada9f09d20045312ad212eb65299c9d6e4875c9a38e6a004"
+        },
+        {
+          "filename": "white_p0000010img_e.x360.bin",
+          "bytes": 3696640,
+          "sha256": "343b22629317e70abd5ae04dafcc53b7a0d7fcb14755173d832ddc79f2f81ade",
+          "usaAliasFilename": "white_p0000010img_u.x360.bin"
+        },
+        {
+          "filename": "white_p0000010scr_e.x360.bin",
+          "bytes": 20480,
+          "sha256": "a2a89c19d27641f942709f707c16d24c7ee9c09b17316d05edc3b8068d0e64ac",
+          "usaAliasFilename": "white_p0000010scr_u.x360.bin"
+        }
+      ]
+    },
+    {
+      "displayName": "Tomb Raider",
+      "packIdentifier": "0000012",
+      "containerFilename": "9251120B48236631B2EEF29B796AEC8FF633EA1C53",
+      "containerBytes": 3854336,
+      "containerSha256": "085ca241cc3d0f4cfec02c984d07aa361c256690ffa6c058ca570d48a8565930",
+      "headerContentId": "9251120B48236631B2EEF29B796AEC8FF633EA1C",
+      "contentType": "00000002",
+      "titleId": "5351081B",
+      "mediaId": "00000000",
+      "version": "00000000",
+      "baseVersion": "00000000",
+      "metadataVersion": 2,
+      "files": [
+        {
+          "filename": "filelist_p0000012img_e.x360.bin",
+          "bytes": 1144,
+          "sha256": "d6c52f4d2a2f0cd33c6c1252a1e8f22bee8bf8615ab5cb60f7c99e0c65af06fc",
+          "usaAliasFilename": "filelist_p0000012img_u.x360.bin"
+        },
+        {
+          "filename": "filelist_p0000012scr_e.x360.bin",
+          "bytes": 208,
+          "sha256": "7d0d13356b1f67022bf9ed9126ec44f74582a1e14b9822645ede62d97bd89d7b",
+          "usaAliasFilename": "filelist_p0000012scr_u.x360.bin"
+        },
+        {
+          "filename": "identifier",
+          "bytes": 9,
+          "sha256": "5a1ba409d75163804fa85a8cc10462910b435e437da0afcbfa0423d1578c4ed1"
+        },
+        {
+          "filename": "white_p0000012img_e.x360.bin",
+          "bytes": 3751936,
+          "sha256": "4929ea4e2bf9418e8f39108c72c8cdd184fc15d1b4cfb0c5d51abe31574e512f",
+          "usaAliasFilename": "white_p0000012img_u.x360.bin"
+        },
+        {
+          "filename": "white_p0000012scr_e.x360.bin",
+          "bytes": 10240,
+          "sha256": "1bc9d2cfb60d9579cc61b92a0978671e3e4d5b9fd741fa76a6be6814c514d6e9",
+          "usaAliasFilename": "white_p0000012scr_u.x360.bin"
+        }
+      ]
+    },
+    {
+      "displayName": "The Premium Collection",
+      "packIdentifier": "0000016",
+      "containerFilename": "92D82C27E5EEAA0CE88929E387E2442FF208425253",
+      "containerBytes": 11829248,
+      "containerSha256": "b988e2374778f62cdeb6091779731f16c4969c33072aa56aea98fe79caf1d076",
+      "headerContentId": "92D82C27E5EEAA0CE88929E387E2442FF2084252",
+      "contentType": "00000002",
+      "titleId": "5351081B",
+      "mediaId": "00000000",
+      "version": "00000000",
+      "baseVersion": "00000000",
+      "metadataVersion": 2,
+      "files": [
+        {
+          "filename": "filelist_p0000016img_e.x360.bin",
+          "bytes": 2592,
+          "sha256": "8d14bd256b5fc98752d7a93c91781e609b3b7a4a0ce6fd70d4bac4531e4e412a",
+          "usaAliasFilename": "filelist_p0000016img_u.x360.bin"
+        },
+        {
+          "filename": "filelist_p0000016scr_e.x360.bin",
+          "bytes": 288,
+          "sha256": "ace81d391fb6a00ee377f083bb39b1342978fc5f1d42617de89a65daf922bc86",
+          "usaAliasFilename": "filelist_p0000016scr_u.x360.bin"
+        },
+        {
+          "filename": "identifier",
+          "bytes": 9,
+          "sha256": "9c01d1640367f6454e2ce7a0f78d5a870c0bfe0b19beaec0cbc9369e4b1ff3b9"
+        },
+        {
+          "filename": "white_p0000016img_e.x360.bin",
+          "bytes": 11671552,
+          "sha256": "15dece5040012f2f4f0ae9ffc5cb2208d019af1a7d74c842f643b91b378e9853",
+          "usaAliasFilename": "white_p0000016img_u.x360.bin"
+        },
+        {
+          "filename": "white_p0000016scr_e.x360.bin",
+          "bytes": 20480,
+          "sha256": "5b1abb1230eecffffe099717315241338900d702b64253c75afd6f138c091f22",
+          "usaAliasFilename": "white_p0000016scr_u.x360.bin"
+        }
+      ]
+    }
+  ]
+}
