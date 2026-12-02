@@ -1,3 +1,16 @@
+This is a fork since the original repository does not have the ability for commits
+
+I used ChatGPT Astra to add DLC Support and Cheats to the Game
+
+<img width="562" height="792" alt="image" src="https://github.com/user-attachments/assets/e733aae9-698b-4aa5-8325-14ed5f093e25" />
+
+This is a picture of it on my AYN Thor
+
+
+
+
+Repeat of Previous Repository
+
 # Lightning Returns: Final Fantasy XIII for Android
 
 A native Android (arm64) port of the Xbox 360 version of *Lightning Returns: Final Fantasy XIII*. It is not an emulator: the game's PowerPC code is **statically recompiled to C++** with the [ReXGlue SDK](https://github.com/rexglue/rexglue-sdk), built for arm64, and drawn by a Vulkan renderer derived from [Xenia](https://xenia.jp) that has been heavily tuned for mobile GPUs. Developed and tested on an **AYN Thor** (Snapdragon 8 Gen 2, Adreno 740), with **a live second screen** for dual-screen devices: the battle schemata, enemy weaknesses and an area map on the bottom screen.
