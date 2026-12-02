@@ -814,6 +814,17 @@ public final class RuntimeActivity extends SDLActivity {
         File cacheRoot = new File(appRoot, "cache");
         File metadataRoot = new File(appRoot, "metadata");
         userRoot.mkdirs(); cacheRoot.mkdirs(); metadataRoot.mkdirs();
+        // Private source builds may carry the builder's DLC. Install it on SDL's startup worker,
+        // before ContentManager opens the content root; public source downloads contain no DLC.
+        try {
+            OwnedDlcInstaller.Result installed = OwnedDlcInstaller.install(this, userRoot);
+            if (installed.installedFiles > 0)
+                android.util.Log.i("lrrecomp", "Installed " + installed.installedFiles + " verified bundled DLC files");
+        } catch (java.io.IOException | RuntimeException failure) {
+            android.util.Log.w("lrrecomp", "Bundled DLC was not installed; existing content was kept", failure);
+            runOnUiThread(() -> Toast.makeText(this,
+                "Bundled DLC could not be installed. Existing content was kept; see logs.", Toast.LENGTH_LONG).show());
+        }
         // The normal libmain is loaded now; apply saved CT requests before guest frames start.
         CtNative.applySavedFlags(this);
         // Public APKs carry a shader cache, so the first start precompiles at the title (ShaderSeed).
