@@ -37,6 +37,9 @@ All six switches default off on a fresh installation; requested settings are rem
 
 See [CT controls, implementation and validation limits](docs/companion-ct.md) for the selection workflow and exact behavior.
 
+<p align="center"><img src="docs/images/companion-ct-thor-owner.png" width="500" alt="Earlier modified Lightning Returns build on the AYN Thor, showing the bottom-screen cheat menu and the CT button at the bottom right"></p>
+<p align="center"><em>Tap CT at the bottom right of the companion screen to open this menu. Owner photo of the earlier working Thor build; the APK built from this beta's exact source still awaits its device check.</em></p>
+
 ### USA DLC garb compatibility
 
 Some inspected outfit packages use `_e` archive names where the supported USA executable requests `_u` names. The startup helper creates **only missing, byte-identical `_u` aliases** from matching `_e` files. Existing USA files and the original package data are preserved.
@@ -72,7 +75,7 @@ The source contribution was prepared against upstream main commit [`bc1590319ca0
 | DLC alias tests | All 36 aliases, idempotence, input rejection and destination preservation passed. One real-symlink fixture was skipped in the MSYS host environment. |
 | Owned-DLC staging and input preflight | 48 Node checks and 10 Python tests passed. All nine original containers staged and reverified; the Android installer passed a local 54-file install and idempotence check. No fixture game data is distributed. |
 | Android arm64 NDK component checks | CT engine and the exact JNI bridge linked without undefined symbols; the game-frame adapter and DLC helper/test compiled. |
-| Complete generated-game/ReXGlue/APK build | **Pending.** The isolated source checkout lacked the generated game and SDK build inputs. |
+| Complete generated-game/ReXGlue/APK build | **In progress.** The Windows codegen CLI and complete Android arm64 Vulkan SDK have built successfully from source; the owned-ISO game/APK build is still being verified. |
 | Device validation of that complete source build | **Pending.** No APK from the newly ported source was deployed for these checks. |
 
 A **separate, earlier modified APK** had owner confirmation of Infinite Health/Fast Kill toggling and DLC garb models appearing on the Thor. Bounded checks also covered Gil, EP, ATB and selected-item quantities. Those results belong to that earlier implementation. They do not qualify this source build, every DLC battle ability or the advancing day-clock behavior.
@@ -110,12 +113,19 @@ When reporting fork-specific CT or DLC issues, identify this fork and include th
 
 Keep the supported-build checks, game-thread item revalidation, ATB restoration and missing-only DLC alias behavior intact when changing the implementation. Before claiming a release is device-tested, complete the full build and record the actual device checks.
 
-## Upstream documentation and credits
+## License and attribution
 
-The reference below preserves the original project's setup, options, screenshots, performance measurements, build notes and acknowledgments. **Performance and compatibility claims in this section are inherited upstream results. Release links point to Lazaer-YZY's project; the clone command has been updated to this fork.** The original author and dependency credits are retained in full.
+This fork retains the original project's [GNU GPL v3 license](LICENSE) and upstream attribution. Dependencies retain their respective licenses, including libadrenotools and the bundled free fonts.
 
-<details>
-<summary><strong>Expand the original port's documentation and credits</strong></summary>
+*Lightning Returns: Final Fantasy XIII* is © Square Enix. This project is not affiliated with Square Enix. Supply your own supported game and DLC data.
+
+## Original project README
+
+The complete original README below is preserved from [Lazaer-YZY's upstream source](https://github.com/Lazaer-YZY/ff13-lr-recomp/blob/bc1590319ca01b1ee8f68c7a94f98a8b8ff7909a/README.md), including its credits. Its release links, benchmarks and compatibility claims describe the original port. Use the fork-specific ISO/DLC build instructions above for this beta.
+
+---
+
+# Lightning Returns: Final Fantasy XIII for Android
 
 A native Android (arm64) port of the Xbox 360 version of *Lightning Returns: Final Fantasy XIII*. It is not an emulator: the game's PowerPC code is **statically recompiled to C++** with the [ReXGlue SDK](https://github.com/rexglue/rexglue-sdk), built for arm64, and drawn by a Vulkan renderer derived from [Xenia](https://xenia.jp) that has been heavily tuned for mobile GPUs. Developed and tested on an **AYN Thor** (Snapdragon 8 Gen 2, Adreno 740), with **a live second screen** for dual-screen devices: the battle schemata, enemy weaknesses and an area map on the bottom screen.
 
@@ -124,7 +134,7 @@ A native Android (arm64) port of the Xbox 360 version of *Lightning Returns: Fin
 <p align="center"><b><a href="https://github.com/Lazaer-YZY/ff13-lr-recomp/releases/download/v1.0/lr_thor_showcase_1080p60.mp4">▶ Watch the 2-minute video, both screens at 60 fps (MP4, 114 MB)</a></b> · <a href="https://github.com/Lazaer-YZY/ff13-lr-recomp/releases/download/v1.0/lr_thor_showcase_phone.mp4">smaller version (27 MB)</a></p>
 
 > [!IMPORTANT]
-> **You need your own copy of the game:** the USA Xbox 360 disc, dumped to an ISO. The ready-made APK ([Download](#download-the-upstream-apk)) contains the game's code, recompiled, and the second screen's maps, but none of the game's data: the app imports that from your ISO. This repository itself contains no game code or data.
+> **You need your own copy of the game:** the USA Xbox 360 disc, dumped to an ISO. The ready-made APK ([Download](#download-the-apk)) contains the game's code, recompiled, and the second screen's maps, but none of the game's data: the app imports that from your ISO. This repository itself contains no game code or data.
 
 ## Highlights
 - **Second screen on dual-screen devices** (AYN Thor and others): the active schema, ATB and abilities, enemy HP, EP and Libra weaknesses in battle; an area map that follows the camera in the field. Tap to switch schemata or map views. Costs no measurable performance.
@@ -163,7 +173,7 @@ On a device with a second display, the bottom screen becomes a live companion to
 - **Setup:** none. The maps and screen artwork are built into the downloadable APK. A self-built APK bundles them from your game files at build time or, if it has none, generates them on the device at the first start (about two minutes, in the background). Turn the second screen off with CTRL > Second screen.
 - **Font:** the game's HUD text is closest to Verdana. A self-built APK bundles the build PC's Verdana; the downloadable APK cannot (Verdana's licence forbids passing it on), so it uses a Verdana installed on the device, then your own copy, then the bundled [DejaVu Sans](https://dejavu-fonts.github.io/), which is close. For the exact look, copy `verdana.ttf` and `verdanab.ttf` from a Windows PC (`C:\Windows\Fonts`) into `Android/data/com.lrrecomp.android/files/fonts/` on the device.
 
-## Upstream performance measurements on the AYN Thor
+## Performance on the AYN Thor
 **Every number here is measured in the Thor's _Standard_ performance mode**, the lowest of its three (Standard, Performance, High Performance), with the fan on *Smart*, on the Snapdragon 8 Gen 2. Nothing is overclocked and no settings were changed for the tests. Measured with the scripts in `tools/`: 10-minute walks through Luxerion from the North Station plaza (the busiest town square), with the public build's default settings and the second screen on. CPU and GPU temperatures are the hottest sensor of each. Power is drawn over USB with a full battery, which equals what the device uses. No figure comes from a screen-recorded run, because recording both screens itself costs ~10 fps in 1% lows.
 
 <p align="center"><img src="docs/images/heat.svg" width="760" alt="CPU and GPU temperature over a 10-minute walk at 60 and 30 fps"></p>
@@ -214,7 +224,7 @@ Choose under **CTRL > Frame rate** (and the *Smoother 60 fps* box). Cutscenes al
 - **On battery** the frame rate is the biggest lever: 30 fps uses about 6 W and 60 fps about 10 W. The 10-minute walk above shows the same gap while moving (5.8 W against 9.6 W).
 
 ## Install
-### Download the upstream APK
+### Download the APK
 No PC needed.
 1. **On the device**, download [`lr-recomp-android-arm64.apk`](https://github.com/Lazaer-YZY/ff13-lr-recomp/releases/latest/download/lr-recomp-android-arm64.apk) from the [latest release](https://github.com/Lazaer-YZY/ff13-lr-recomp/releases/latest) and open it to install (allow your browser or file manager to install apps when Android asks).
 2. **Put your ISO on the device** (internal storage or SD card): the USA disc, dumped from your own copy (see [What you need](#what-you-need)). The app runs only that release, because its game code was compiled from that disc's executable; it checks the disc and refuses any other before copying anything.
@@ -234,11 +244,10 @@ Newer releases install over the old one and keep your saves and game files.
 2. **On the device**, turn on USB debugging (Settings > About > tap *Build number* 7 times, then Developer options > USB debugging), connect it with a USB cable and accept the prompt.
 3. **In Git Bash**, clone the repository, then run the build with the path to your ISO:
    ```bash
-   git -c core.symlinks=true clone --recurse-submodules https://github.com/CmdrFemShep/ff13-lr-recomp-dlc-support.git /c/lr
+   git -c core.symlinks=true clone https://github.com/Lazaer-YZY/ff13-lr-recomp.git /c/lr
    ```
    ```bash
-   bash /c/lr/tools/quickstart.sh "/c/Users/you/Downloads/Lightning Returns (USA).iso" \
-+  --dlc "/c/Users/you/Games/Lightning Returns DLC"
+   bash /c/lr/tools/quickstart.sh "/c/Users/you/Downloads/Lightning Returns (USA).iso" --install
    ```
    This downloads the toolchain, builds the recompiler, extracts your ISO, recompiles the game, builds the APK, installs it and copies the 7 GB of game files to the device. Steps that are already done are skipped, so if anything fails or you stop it, run the same command again. Leave out `--install` to only build the APK (`C:\lr\android\app\build\outputs\apk\debug\app-debug.apk`).
 4. **Start the game** (*LR: FFXIII*) from the app drawer. The first start shows a *Preparing shaders* screen at the title (a few minutes, with the time left); the game continues by itself when it is done.
@@ -390,11 +399,3 @@ Ordered by how much this port relies on them.
 
 ## Licence
 GNU GPL v3 (see [`LICENSE`](LICENSE)). *Lightning Returns: Final Fantasy XIII* is © Square Enix. This project is not affiliated with Square Enix. The repository contains no game code or data; the release APK contains code recompiled from the game's executable and the second screen's images made from the game files, and runs only with the player's own disc image.
-
-</details>
-
-## License and attribution
-
-This fork retains the original project's [GNU GPL v3 license](LICENSE) and upstream attribution. Dependencies retain their respective licenses, including libadrenotools and the bundled free fonts; see the upstream credits and license files.
-
-*Lightning Returns: Final Fantasy XIII* is © Square Enix. This project is not affiliated with Square Enix. Supply your own supported game and DLC data.
