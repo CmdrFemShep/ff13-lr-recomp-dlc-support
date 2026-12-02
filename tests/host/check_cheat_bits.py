@@ -27,6 +27,18 @@ if mask_expr:
 else:
     problems.append("kLrCheatMask not found")
 
+# CT keeps its additional flags separate from the original persisted three-bit mask.
+ct_header = (repo / "src/lr_ct.h").read_text(encoding="utf-8")
+ct_java = (repo / "android/app/src/main/java/com/lrrecomp/android/CtNative.java").read_text(encoding="utf-8")
+ct_native = {n: int(v) for n, v in re.findall(r"constexpr int (k\w+) = (\d+);", ct_header)}
+ct_bits = {n: int(v) for n, v in re.findall(r"static final int (\w+) = (\d+);", ct_java)}
+for native_name, java_name in [("kFastKill", "FAST_KILL"), ("kInfiniteAtb", "INFINITE_ATB"),
+                               ("kInfiniteGil", "INFINITE_GIL"), ("kSelectedItem", "ITEM_QUANTITY")]:
+    if ct_native.get(native_name) != ct_bits.get(java_name) or native_name not in ct_native:
+        problems.append(f"CT flag/capability mismatch: {native_name} vs {java_name}")
+if any(ct_native.get(n, 0) & sum(native_bits) for n in ["kFastKill", "kInfiniteAtb", "kInfiniteGil"]):
+    problems.append("extended CT flags overlap original persisted cheat bits")
+
 for p in problems:
     print("FAIL", p)
 print("check_cheat_bits:", "OK" if not problems else f"{len(problems)} problem(s)", native_bits)
